@@ -595,8 +595,6 @@
   
     .sheets-community-frame{display:block;width:100%;height:1100px;min-height:700px;border:1px solid var(--line);border-radius:14px;background:#101a2a}
     .sheets-community-actions{margin-top:14px}
-    .legacy-community{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px}
-    .legacy-community>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:4px}
     @media(max-width:640px){.sheets-community-frame{height:1400px;border-radius:10px}.sheets-community-actions .btn{width:100%}}
   </style>
   <!-- Setting book sync: source-modified=2026-12-05T14:47:54.460Z; source-version=V0.2. Public-only subset. -->
@@ -970,44 +968,7 @@
           </div>
           <p class="community-notice">관리자는 비공개 관리 스프레드시트에서 게시글·댓글을 승인하거나 숨길 수 있습니다. 실명, 학교, 연락처 등의 개인정보는 남기지 마세요.</p>
         </div>
-        <details class="legacy-community">
-          <summary>이전 게시판 (연결 점검용)</summary>
-        <div class="section-card community-panel">
-          <div class="community-welcome">
-            <div class="reader-kicker">SKY DELIVERY · FAN LOUNGE</div>
-            <h3>하늘과 땅의 모험에 함께하세요!</h3>
-            <p>작품 감상, 세계관 질문, 캐릭터 이야기, 응원 메시지를 나눌 수 있습니다. 게시글은 모든 방문자가 읽을 수 있으며 글쓰기와 댓글은 GitHub 계정으로 로그인해야 합니다.</p>
-          </div>
-          <p class="community-notice"><strong>이용 규칙</strong> · 서로 존중하기 · 개인정보(실명, 학교, 전화번호, 주소 등) 올리지 않기 · 스포일러는 제목에 표시하기 · 광고와 비방 금지. 공개된 글은 관리자 판단에 따라 게시판에서 제외하거나 삭제할 수 있습니다.</p>
-          <div class="community-toolbar">
-            <input id="community-search" type="search" placeholder="제목·내용 검색" aria-label="게시글 검색" maxlength="80">
-            <select id="community-filter" aria-label="게시판 분류">
-              <option value="">전체 게시글</option><option value="공지">공지</option><option value="감상">작품 감상</option><option value="질문">세계관 질문</option><option value="캐릭터">캐릭터 이야기</option><option value="응원">응원 메시지</option><option value="자유">자유 이야기</option>
-            </select>
-            <button type="button" id="community-reload" class="btn btn-secondary">새로고침</button>
-            <button type="button" id="community-write" class="btn btn-primary">글쓰기</button>
-          </div>
-          <div class="small" id="community-count" role="status" aria-live="polite"></div>
-          <div id="community-posts" class="community-list" aria-live="polite"><div class="community-empty">게시글을 불러오는 중입니다.</div></div>
-          <noscript><p><a href="https://github.com/saintk3-del/sky-delivery/issues">GitHub에서 게시글 보기 및 작성</a></p></noscript>
-          <div class="hero-actions"><a class="btn btn-secondary" href="https://github.com/saintk3-del/sky-delivery/issues?q=is%3Aissue+is%3Aopen+%22%ED%8C%AC%EA%B2%8C%EC%8B%9C%ED%8C%90%22+in%3Atitle" target="_blank" rel="noopener noreferrer">전체 게시판 열기 ↗</a></div>
-          <details class="community-compose" id="community-compose">
-            <summary>새 게시글 작성</summary>
-            <form id="community-form">
-              <label>분류<select id="community-category" required><option value="감상">작품 감상</option><option value="질문">세계관 질문</option><option value="캐릭터">캐릭터 이야기</option><option value="응원">응원 메시지</option><option value="자유">자유 이야기</option></select></label>
-              <label>제목<input id="community-title" required maxlength="90" placeholder="제목을 입력하세요"></label>
-              <label>내용<textarea id="community-body" required maxlength="2000" placeholder="작품에 관한 이야기를 남겨 주세요. 개인정보는 작성하지 마세요."></textarea></label>
-              <label style="display:flex;align-items:flex-start;gap:8px"><input type="checkbox" id="community-agree" required style="margin-top:4px"> 공개 게시글이며 이용 규칙을 지키겠습니다.</label>
-              <p class="community-notice">아래 버튼으로 GitHub 글쓰기 화면에서 내용을 확인하고 등록하세요. 홈페이지에는 로그인 정보나 비밀번호를 저장하지 않습니다.</p>
-              <button type="submit" class="btn btn-primary">GitHub에서 등록하기 ↗</button>
-            </form>
-          </details>
-          <div class="community-admin">
-            <div><strong>관리자 전용 운영</strong><p>저장소 관리자 계정으로 로그인하여 공지 등록, 댓글 관리, 글 닫기·잠금·삭제를 할 수 있습니다.</p></div>
-            <a class="btn btn-secondary" href="https://github.com/saintk3-del/sky-delivery/issues?q=is%3Aissue" target="_blank" rel="noopener noreferrer">관리자 게시글 관리 ↗</a>
-          </div>
-        </div>
-        </details>
+
       </div>
     </section>
   </main>
@@ -1042,88 +1003,7 @@
     viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
   </script>
 
-  <script>
-  (() => {
-    'use strict';
-    const repo = 'https://github.com/saintk3-del/sky-delivery';
-    const api = 'https://api.github.com/repos/saintk3-del/sky-delivery/issues?state=open&sort=created&direction=desc&per_page=100';
-    const list = document.getElementById('community-posts');
-    const count = document.getElementById('community-count');
-    const search = document.getElementById('community-search');
-    const filter = document.getElementById('community-filter');
-    const reload = document.getElementById('community-reload');
-    const compose = document.getElementById('community-compose');
-    const form = document.getElementById('community-form');
-    const allowed = ['공지','감상','질문','캐릭터','응원','자유'];
-    const owner = 'saintk3-del';
-    let posts = [];
-    let loaded = false;
-    function el(tag, cls, value) {
-      const n = document.createElement(tag);
-      if (cls) n.className = cls;
-      if (value !== undefined) n.textContent = value;
-      return n;
-    }
-    function message(t) { list.replaceChildren(el('div','community-empty',t)); }
-    function render() {
-      if (!loaded) return;
-      const query = search.value.trim().toLocaleLowerCase('ko');
-      const category = filter.value;
-      const filtered = posts.filter(p => (!category || p.category === category) &&
-        (!query || (p.title + ' ' + p.body).toLocaleLowerCase('ko').includes(query)));
-      count.textContent = '최근 공개 글 ' + filtered.length + '개 (최대 100개 조회)';
-      list.replaceChildren();
-      if (!filtered.length) { message('게시글이 없습니다. 첫 이야기를 남겨 주세요!'); return; }
-      for (const p of filtered) {
-        const link = el('a','community-post'); link.href = repo + '/issues/' + p.number;
-        link.target = '_blank'; link.rel = 'noopener noreferrer';
-        link.append(el('span','community-category',p.category === '공지' ? '관리자 공지' : p.category));
-        link.append(el('h4','',p.title));
-        if (p.body) link.append(el('p','',p.body.slice(0,150)+(p.body.length>150?'…':'')));
-        const m = el('div','community-meta');
-        const date = new Date(p.created);
-        m.append(el('span','',p.author === owner ? '관리자' : p.author),
-          el('span','',Number.isNaN(date.getTime())?'':date.toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'})),
-          el('span','','댓글 '+p.comments+'개'), el('span','','글·댓글 보기 ↗'));
-        link.append(m); list.append(link);
-      }
-    }
-    async function load() {
-      reload.disabled = true; count.textContent=''; message('게시글을 불러오는 중입니다.');
-      try {
-        const response = await fetch(api,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
-        if (!response.ok) throw new Error('HTTP '+response.status);
-        const rows = await response.json();
-        if (!Array.isArray(rows)) throw new Error('Invalid response');
-        posts = rows.flatMap(row => {
-          if (row.pull_request || !Number.isInteger(row.number) || typeof row.title !== 'string') return [];
-          const match = row.title.match(/^\[팬게시판\]\s*\[([^\]]+)\]\s*(.+)$/);
-          if (!match || !allowed.includes(match[1])) return [];
-          const author = String(row.user?.login || '독자');
-          if (match[1] === '공지' && author !== owner) return [];
-          return [{number:row.number,category:match[1],title:match[2],author,body:typeof row.body==='string'?row.body:'',created:row.created_at,comments:Number(row.comments)||0}];
-        }).sort((a,b)=>(b.category==='공지')-(a.category==='공지') || new Date(b.created)-new Date(a.created));
-        loaded = true; render();
-      } catch (err) {
-        loaded=false; count.textContent='';
-        list.replaceChildren(el('div','community-empty','게시글을 불러오지 못했습니다. 아래 전체 게시판 링크에서 확인하거나 새로고침해 주세요.'));
-      } finally { reload.disabled=false; }
-    }
-    search.addEventListener('input',render); filter.addEventListener('change',render); reload.addEventListener('click',load);
-    document.getElementById('community-write').addEventListener('click',()=>{compose.open=true;compose.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('community-title').focus({preventScroll:true});});
-    form.addEventListener('submit',event=>{
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const category = document.getElementById('community-category').value;
-      const title = document.getElementById('community-title').value.trim();
-      const body = document.getElementById('community-body').value.trim();
-      if (!title || !body || !allowed.includes(category) || category==='공지') return;
-      const params=new URLSearchParams({title:'[팬게시판] ['+category+'] '+title,body:body});
-      window.location.assign(repo+'/issues/new?'+params.toString());
-    });
-    load();
-  })();
-  </script>
+
 
 <script>
   document.getElementById('sheets-community-reload').addEventListener('click',()=>{
