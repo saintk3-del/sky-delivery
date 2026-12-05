@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && exists(/databases/$(db)/documents/communityAdmins/$(request.auth.uid)); }
+    function canSubmit() { return signedIn() && !exists(/databases/$(db)/documents/communityBlocked/$(request.auth.uid)); }
+    function nonempty(s,max) { return s is string && s.size() > 0 && s.size() <= max; }
+    function approvedPost(id) { return exists(/databases/$(db)/documents/communityPosts/$(id)) && get(/databases/$(db)/documents/communityPosts/$(id)).data.status == 'approved'; }
+    function validStatus(s) { return s in ['pending','approved','hidden']; }
+    match /communityAdmins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+    match /communityBlocked/{uid} {
+      allow read, write: if admin();
+    }
+    match /communityPosts/{id} {
+      allow read: if admin() || resource.data.status == 'approved';
+      allow create: if (canSubmit() || admin())
+        && request.resource.data.keys().hasAll(['uid','nickname','category','title','body','status','createdAt'])
+        && request.resource.data.keys().hasOnly(['uid','nickname','category','title','body','status','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && nonempty(request.resource.data.nickname,24)
+        && nonempty(request.resource.data.title,90)
+        && nonempty(request.resource.data.body,2000)
+        && request.resource.data.createdAt == request.time
+        && ((request.resource.data.category in ['감상','질문','캐릭터','응원','자유'] && request.resource.data.status == 'pending') ||
+            (admin() && request.resource.data.category == '공지' && request.resource.data.status == 'approved'));
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) && validStatus(request.resource.data.status);
+      allow delete: if admin();
+    }
+    match /communityComments/{id} {
+      allow read: if admin() || (resource.data.status == 'approved' && approvedPost(resource.data.postId));
+      allow create: if (canSubmit() || admin())
+        && request.resource.data.keys().hasAll(['uid','nickname','postId','body','status','createdAt'])
+        && request.resource.data.keys().hasOnly(['uid','nickname','postId','body','status','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && nonempty(request.resource.data.nickname,24)
+        && nonempty(request.resource.data.body,1000)
+        && request.resource.data.postId is string
+        && approvedPost(request.resource.data.postId)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.status == 'pending';
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) && validStatus(request.resource.data.status);
+      allow delete: if admin();
+    }
+  }
+}
