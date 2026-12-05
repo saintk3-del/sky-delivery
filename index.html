@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하늘과 땅의 비밀배송 | 팬사이트</title>
+  <meta name="description" content="김효민 작가의 웹소설 하늘과 땅의 비밀배송 팬사이트" />
+  <style>
+    :root{
+      --bg:#0f172a;
+      --bg2:#111827;
+      --panel:#162033;
+      --panel2:#1d2a44;
+      --line:#31415f;
+      --text:#f8f5ef;
+      --muted:#c7d0e0;
+      --gold:#d7b574;
+      --blue:#6fa8ff;
+      --red:#ff8a8a;
+      --green:#7fd0a3;
+      --shadow:0 10px 30px rgba(0,0,0,.28);
+      --radius:20px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:linear-gradient(180deg, #0b1220 0%, #10192c 30%, #0f172a 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    .wrap{
+      width:min(var(--max), calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(10px);
+      background:rgba(11,18,32,.72);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:-0.02em;
+    }
+
+    .brand-badge{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      background:linear-gradient(135deg, var(--gold), #fff0b3);
+      color:#2b1d00;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      box-shadow:var(--shadow);
+    }
+
+    .menu{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+
+    .menu a{
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:14px;
+      transition:.2s ease;
+    }
+
+    .menu a:hover{
+      background:rgba(255,255,255,.07);
+      color:var(--text);
+    }
+
+    .hero{
+      padding:72px 0 56px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .hero-card,
+    .info-card,
+    .section-card,
+    .kingdom-card,
+    .char-card,
+    .note-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hero-card{
+      padding:34px;
+      position:relative;
+      overflow:hidden;
+      min-height:420px;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(215,181,116,.22), transparent 25%),
+        radial-gradient(circle at 10% 0%, rgba(111,168,255,.14), transparent 30%),
+        linear-gradient(180deg, #17243a 0%, #121b2e 100%);
+    }
+
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      inset:auto -30px -30px auto;
+      width:240px;
+      height:240px;
+      background:radial-gradient(circle, rgba(255,255,255,.12), transparent 65%);
+      pointer-events:none;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(215,181,116,.12);
+      color:var(--gold);
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:18px;
+    }
+
+    .hero h1{
+      margin:0 0 14px;
+      font-size:clamp(34px, 5vw, 64px);
+      line-height:1.04;
+      letter-spacing:-0.04em;
+    }
+
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size:17px;
+      max-width:680px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:24px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-height:48px;
+      padding:0 18px;
+      border-radius:14px;
+      font-weight:700;
+      transition:.2s ease;
+      border:1px solid transparent;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--gold), #f3deb0);
+      color:#2b1d00;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-1px);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.04);
+      border-color:rgba(255,255,255,.08);
+      color:var(--text);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,.08);
+    }
+
+    .info-stack{
+      display:grid;
+      gap:18px;
+    }
+
+    .info-card{
+      padding:22px;
+    }
+
+    .info-card h3{
+      margin:0 0 8px;
+      font-size:20px;
+    }
+
+    .meta-list{
+      display:grid;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .meta-item{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      padding:10px 0;
+      border-bottom:1px dashed rgba(255,255,255,.08);
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .meta-item strong{
+      color:var(--text);
+      font-weight:700;
+    }
+
+    section{
+      padding:22px 0 18px;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .section-title h2{
+      margin:0;
+      font-size:clamp(26px, 3vw, 38px);
+      letter-spacing:-0.03em;
+    }
+
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      max-width:680px;
+    }
+
+    .section-card{
+      padding:26px;
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .bullet{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+    }
+
+    .bullet li+li{
+      margin-top:8px;
+    }
+
+    .tag-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .tag{
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,.06);
+      font-size:13px;
+    }
+
+    .kingdom-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:18px;
+    }
+
+    .kingdom-card{
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .kingdom-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity:.18;
+      pointer-events:none;
+    }
+
+    .kingdom-card.litan::before{
+      background:linear-gradient(135deg, #6fa8ff, transparent 60%);
+    }
+
+    .kingdom-card.sanri::before{
+      background:linear-gradient(135deg, #ff8a8a, transparent 60%);
+    }
+
+    .kingdom-card.maengri::before{
+      background:linear-gradient(135deg, #7fd0a3, transparent 60%);
+    }
+
+    .kingdom-card h3{
+      margin:0 0 8px;
+      font-size:22px;
+    }
+
+    .kingdom-color{
+      display:inline-block;
+      margin-bottom:10px;
+      font-size:13px;
+      color:var(--gold);
+      font-weight:700;
+    }
+
+    .char-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:18px;
+    }
+
+    .char-card{
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      min-height:280px;
+    }
+
+    .char-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .char-badge{
+      min-width:52px;
+      height:52px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      font-size:20px;
+      font-weight:900;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--gold);
+    }
+
+    .char-card h3{
+      margin:0;
+      font-size:22px;
+    }
+
+    .role{
+      font-size:14px;
+      color:var(--gold);
+      font-weight:700;
+      margin-top:2px;
+    }
+
+    .char-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    .char-meta{
+      display:grid;
+      gap:8px;
+      margin-top:auto;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .char-meta strong{
+      color:var(--text);
+    }
+
+    .timeline{
+      display:grid;
+      gap:14px;
+      margin-top:10px;
+    }
+
+    .timeline-item{
+      display:grid;
+      grid-template-columns:52px 1fr;
+      gap:14px;
+      align-items:start;
+      padding:14px;
+      border-radius:16px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.06);
+    }
+
+    .timeline-num{
+      width:52px;
+      height:52px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:rgba(215,181,116,.1);
+      color:var(--gold);
+      font-weight:900;
+      font-size:18px;
+    }
+
+    .note-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .note-card{
+      padding:20px;
+    }
+
+    .note-card h3{
+      margin:0 0 10px;
+      font-size:19px;
+    }
+
+    .note-card p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    footer{
+      padding:42px 0 60px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .footer-box{
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:22px;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .small{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .two-col,
+      .kingdom-grid,
+      .char-grid,
+      .note-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding-top:44px;
+      }
+    }
+
+    @media (max-width: 720px){
+      .nav{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .menu{
+        justify-content:flex-start;
+      }
+
+      .hero-card,
+      .section-card,
+      .info-card,
+      .kingdom-card,
+      .char-card,
+      .note-card{
+        border-radius:18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="brand-badge">天</div>
+        <div>
+          <div>하늘과 땅의 비밀배송</div>
+          <div class="small">팬사이트 · World & Character Archive</div>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="#about">작품 소개</a>
+        <a href="#world">세계관</a>
+        <a href="#kingdoms">세 국가</a>
+        <a href="#characters">등장인물</a>
+        <a href="#story">이야기 구조</a>
+        <a href="#settingbook">설정북</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-card">
+          <div class="eyebrow">중세 왕국 × 과학 문명 × 항공 모험</div>
+          <h1>하늘을 가르는 비밀 임무,<br>세 왕국의 운명을 바꾼다.</h1>
+          <p>
+            《하늘과 땅의 비밀배송》은 중세 왕국의 질서와 발전된 항공 기술이 공존하는 세계를 배경으로,
+            전쟁과 비밀 설계도, 그리고 한 비행사의 위험한 임무를 그리는 모험 판타지 웹소설입니다.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://novel.naver.com/challenge/detail?novelId=1255738&volumeNo=1" target="_blank" rel="noopener noreferrer">
+              웹소설 읽기
+            </a>
+            <a class="btn btn-secondary" href="#characters">
+              등장인물 보기
+            </a>
+            <a class="btn btn-secondary" href="#settingbook">
+              설정북 보기
+            </a>
+          </div>
+        </div>
+
+        <div class="info-stack">
+          <div class="info-card">
+            <h3>작품 핵심 정보</h3>
+            <div class="meta-list">
+              <div class="meta-item"><span>작품명</span><strong>하늘과 땅의 비밀배송</strong></div>
+              <div class="meta-item"><span>장르</span><strong>모험 · 전쟁 · 과학 판타지</strong></div>
+              <div class="meta-item"><span>세계관</span><strong>중세 + 발전된 과학기술</strong></div>
+              <div class="meta-item"><span>핵심 소재</span><strong>비행기, 설계도, 왕국, 전쟁</strong></div>
+              <div class="meta-item"><span>주요 설정 자료</span><strong>설정북 V0.2 기반</strong></div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>핵심 인물</h3>
+            <div class="meta-list">
+              <div class="meta-item"><span>주인공</span><strong>스티븐 제임스</strong></div>
+              <div class="meta-item"><span>정비사</span><strong>나카유미 히로시</strong></div>
+              <div class="meta-item"><span>라이벌</span><strong>권정</strong></div>
+              <div class="meta-item"><span>적국 지휘관</span><strong>루칭</strong></div>
+              <div class="meta-item"><span>과학자</span><strong>박설전</strong></div>
+              <div class="meta-item"><span>리탄왕국의 왕</span><strong>루스</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>작품 소개</h2>
+          <p>작품의 출발점과 분위기를 한눈에 볼 수 있는 기본 안내입니다.</p>
+        </div>
+
+        <div class="section-card two-col">
+          <div>
+            <h3>이 작품은 어떤 이야기인가?</h3>
+            <p class="small" style="font-size:16px; color:var(--muted); line-height:1.8;">
+              세 국가의 갈등과 전쟁 속에서, 중요한 설계도를 옮기는 비밀 임무가 시작됩니다.
+              하늘을 나는 비행기와 왕국의 권력, 기술의 발전, 그리고 인물들의 신념이 얽히며
+              이야기의 긴장감이 형성됩니다.
+            </p>
+
+            <div class="tag-list">
+              <span class="tag">전쟁</span>
+              <span class="tag">비밀 임무</span>
+              <span class="tag">항공 모험</span>
+              <span class="tag">왕국 정치</span>
+              <span class="tag">성장 서사</span>
+            </div>
+          </div>
+
+          <div>
+            <h3>팬사이트 운영 원칙</h3>
+            <ul class="bullet">
+              <li>이 사이트는 효민이 작품을 소개하는 팬사이트이자 작품 아카이브입니다.</li>
+              <li>설정북 기반 정보와 원작 확정 정보를 구분해서 정리합니다.</li>
+              <li>아직 소설 본편에 공개되지 않은 정보는 최소화합니다.</li>
+              <li>작가의 개인정보는 공개하지 않고 작품 중심으로 운영합니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="world">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>세계관</h2>
+          <p>《하늘과 땅의 비밀배송》의 세계는 중세 왕국 체제와 발전된 과학기술이 공존하는 독특한 배경을 가집니다.</p>
+        </div>
+
+        <div class="section-card two-col">
+          <div>
+            <h3>세계관 핵심</h3>
+            <ul class="bullet">
+              <li>왕과 귀족, 군인, 상인, 기술자가 존재하는 왕국 중심 사회</li>
+              <li>비행기와 설계도, 정비 기술, 기계공학이 발전한 문명</li>
+              <li>전쟁과 기술 경쟁이 국가의 운명에 직접 연결되는 구조</li>
+              <li>모험과 정치, 과학과 신념이 함께 움직이는 서사</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>아직 미정인 부분</h3>
+            <ul class="bullet">
+              <li>정확한 지도와 거리</li>
+              <li>비행기의 세부 종류와 동력 원리</li>
+              <li>기술 발전의 역사와 연표</li>
+              <li>국가별 세부 문화와 일상생활</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kingdoms">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>세 국가</h2>
+          <p>현재까지 정리된 세계관을 바탕으로 정리한 국가별 특징입니다.</p>
+        </div>
+
+        <div class="kingdom-grid">
+          <article class="kingdom-card litan">
+            <h3>리탄왕국</h3>
+            <span class="kingdom-color">청색과 금색</span>
+            <p>스티븐 제임스와 루스 왕이 속한 왕국. 전통적인 왕국 체제와 발전된 항공 기술이 결합된 중심 세력입니다.</p>
+            <div class="tag-list">
+              <span class="tag">왕국 중심</span>
+              <span class="tag">항공 기술</span>
+              <span class="tag">비밀 임무</span>
+            </div>
+          </article>
+
+          <article class="kingdom-card sanri">
+            <h3>산리</h3>
+            <span class="kingdom-color">붉은색과 회색</span>
+            <p>강한 군사력과 조직력을 갖춘 국가. 전쟁 속에서 위협적인 대립 세력으로 기능할 가능성이 큰 왕국입니다.</p>
+            <div class="tag-list">
+              <span class="tag">군사 조직</span>
+              <span class="tag">요새</span>
+              <span class="tag">대립 구조</span>
+            </div>
+          </article>
+
+          <article class="kingdom-card maengri">
+            <h3>맹리</h3>
+            <span class="kingdom-color">녹색과 황금색</span>
+            <p>무역과 외교의 성격이 강한 국가. 전쟁과 동맹 사이에서 어떤 선택을 하느냐가 중요한 요소가 될 수 있습니다.</p>
+            <div class="tag-list">
+              <span class="tag">무역</span>
+              <span class="tag">외교</span>
+              <span class="tag">실리</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="characters">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>등장인물</h2>
+          <p>설정북 V0.2 기준 주요 인물입니다. 이름은 확정, 일부 세부 성격과 외형은 시안 단계입니다.</p>
+        </div>
+
+        <div class="char-grid">
+          <article class="char-card">
+            <div class="char-top">
+              <div>
+                <h3>스티븐 제임스</h3>
+                <div class="role">주인공 비행사</div>
+              </div>
+              <div class="char-badge">SJ</div>
+            </div>
+            <p>리탄왕국의 비행사. 설계도를 목적지까지 전달해야 하는 핵심 임무를 맡고 있으며, 책임감과 판단력이 강점입니다.</p>
+            <div class="char-meta">
+              <div><strong>장점</strong> 책임감, 순간 판단력</div>
+              <div><strong>약점</strong> 도움을 쉽게 요청하지 못함</div>
+              <div><strong>갈등</strong> 명령과 자신의 양심 사이의 고민</div>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-top">
+              <div>
+                <h3>나카유미 히로시</h3>
+                <div class="role">비행기 정비사</div>
+              </div>
+              <div class="char-badge">NH</div>
+            </div>
+            <p>기계 이해력이 뛰어난 성장형 인물. 밝고 호기심이 많지만 위험과 실패를 두려워하는 면도 있습니다.</p>
+            <div class="char-meta">
+              <div><strong>장점</strong> 기계 이해력, 관찰력, 유머</div>
+              <div><strong>약점</strong> 실패를 두려워함</div>
+              <div><strong>갈등</strong> 안전과 동료 사이의 선택</div>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-top">
+              <div>
+                <h3>권정</h3>
+                <div class="role">라이벌 비행사</div>
+              </div>
+              <div class="char-badge">권</div>
+            </div>
+            <p>뛰어난 비행 실력을 지닌 핵심 인물. 경쟁심이 강하고 자존심이 높아 주인공과 강한 긴장 관계를 이룹니다.</p>
+            <div class="char-meta">
+              <div><strong>장점</strong> 숙련된 비행 능력, 집중력</div>
+              <div><strong>약점</strong> 타인을 인정하기 어려움</div>
+              <div><strong>갈등</strong> 승부욕과 동료애의 충돌</div>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-top">
+              <div>
+                <h3>루칭</h3>
+                <div class="role">적국의 지휘관</div>
+              </div>
+              <div class="char-badge">LU</div>
+            </div>
+            <p>엄격하고 냉정하지만 부하를 아끼는 입체적인 대립 인물. 단순한 악역이 아니라 신념이 있는 상대입니다.</p>
+            <div class="char-meta">
+              <div><strong>장점</strong> 통솔력, 전략적 판단</div>
+              <div><strong>약점</strong> 자신의 신념을 지나치게 확신함</div>
+              <div><strong>갈등</strong> 승리와 무고한 사람의 안전</div>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-top">
+              <div>
+                <h3>박설전</h3>
+                <div class="role">왕국의 과학자</div>
+              </div>
+              <div class="char-badge">PS</div>
+            </div>
+            <p>발명과 설계에 깊은 지식을 가진 과학자. 기술 발전을 꿈꾸지만 그 결과가 전쟁에 사용되는 현실과 마주합니다.</p>
+            <div class="char-meta">
+              <div><strong>장점</strong> 발명, 설계, 연구 능력</div>
+              <div><strong>약점</strong> 연구에 몰두해 주변을 놓침</div>
+              <div><strong>갈등</strong> 발전과 책임의 문제</div>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-top">
+              <div>
+                <h3>루스</h3>
+                <div class="role">리탄왕국의 왕</div>
+              </div>
+              <div class="char-badge">R</div>
+            </div>
+            <p>프롤로그에 등장하는 리탄왕국의 왕. 스티븐 제임스가 속한 왕국의 군주로, 작품의 정치적 배경을 형성하는 인물입니다.</p>
+            <div class="char-meta">
+              <div><strong>확정</strong> 이름, 소속, 직위</div>
+              <div><strong>미정</strong> 성격, 과거, 신념</div>
+              <div><strong>가능성</strong> 이후 입체적으로 발전할 인물</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>이야기 구조</h2>
+          <p>프롤로그와 1화를 바탕으로 정리한 현재까지의 핵심 전개입니다.</p>
+        </div>
+
+        <div class="section-card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-num">01</div>
+              <div>
+                <h3 style="margin:0 0 6px;">세 나라의 갈등과 전쟁</h3>
+                <p style="margin:0; color:var(--muted);">세계의 긴장 구조를 형성하는 배경. 정치와 군사, 기술 경쟁이 동시에 얽혀 있습니다.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-num">02</div>
+              <div>
+                <h3 style="margin:0 0 6px;">비밀 설계도 운반 임무</h3>
+                <p style="margin:0; color:var(--muted);">스티븐 제임스에게 주어진 핵심 과제. 설계도의 중요성이 곧 국가의 운명과 연결됩니다.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-num">03</div>
+              <div>
+                <h3 style="margin:0 0 6px;">추격과 위기</h3>
+                <p style="margin:0; color:var(--muted);">비행과 전투, 추락과 같은 위험 요소가 본격적으로 이야기의 긴장감을 높입니다.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-num">04</div>
+              <div>
+                <h3 style="margin:0 0 6px;">문제 해결과 다음 모험</h3>
+                <p style="margin:0; color:var(--muted);">위기를 극복한 뒤 또 다른 문제와 선택이 기다리는 연재형 구조를 갖습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settingbook">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>설정북 활용</h2>
+          <p>팬사이트는 구글 슬라이드로 제작된 설정북 V0.2를 바탕으로 구성되었습니다.</p>
+        </div>
+
+        <div class="note-grid">
+          <article class="note-card">
+            <h3>설정북 기반 정보</h3>
+            <p>
+              세계관, 세 국가, 주요 등장인물 6명, 인물 관계 방향성, 확정 설정/미정 설정 구분을 사이트에 반영했습니다.
+            </p>
+          </article>
+
+          <article class="note-card">
+            <h3>공개용 / 내부용 구분</h3>
+            <p>
+              팬사이트는 독자에게 공개할 정보 중심으로 정리하고, 세부 비밀 설정과 스포일러는 내부 설정북에서 관리하는 방식이 좋습니다.
+            </p>
+          </article>
+
+          <article class="note-card">
+            <h3>업데이트 방식</h3>
+            <p>
+              새 회차가 올라올 때마다 설정북과 팬사이트를 함께 갱신하면 작품 세계를 체계적으로 키울 수 있습니다.
+            </p>
+          </article>
+        </div>
+
+        <div class="section-card" style="margin-top:18px;">
+          <h3 style="margin-top:0;">설정북 링크</h3>
+          <p style="color:var(--muted);">
+            아래 버튼은 현재 관리 중인 구글 슬라이드 설정북으로 연결됩니다.
+            공유 권한이 설정되어 있지 않으면 외부 방문자는 볼 수 없을 수 있습니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://docs.google.com/presentation/d/1LpsklAbw5awT_TImz3jgiNQajB9sjAUqbry6wy5IfRo/edit" target="_blank" rel="noopener noreferrer">
+              설정북 열기
+            </a>
+            <a class="btn btn-secondary" href="https://novel.naver.com/challenge/detail?novelId=1255738&volumeNo=1" target="_blank" rel="noopener noreferrer">
+              네이버 웹소설 보기
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-box">
+      <div>
+        <strong>하늘과 땅의 비밀배송 팬사이트</strong><br>
+        <span class="small">기반 자료: 웹소설 본편 + 설정북 V0.2</span>
+      </div>
+      <div class="small">
+        본 사이트는 작품 소개 및 설정 정리를 위한 비공식 팬사이트 형태의 아카이브입니다.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
