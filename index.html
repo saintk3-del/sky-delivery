@@ -546,7 +546,25 @@
     .art-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
     .art-dialog button{color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
     @media(max-width:720px){.art-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art-gallery figcaption{font-size:13px;padding:8px}.art-gallery figcaption span{font-size:10px}}
+  
+    #characters{scroll-margin-top:100px}
+    .character-profile{padding:0;overflow:hidden;gap:0;min-width:0;min-height:0}
+    .character-profile .character-art{position:relative;margin:0;aspect-ratio:4/3;border-radius:0;background:#0b1220}
+    .character-profile .character-art img{object-fit:contain;object-position:center;width:100%;height:100%}
+    .art-view-label{position:absolute;right:10px;bottom:10px;background:rgba(10,18,30,.82);color:#f8f5ef;border:1px solid rgba(215,181,116,.55);border-radius:999px;padding:5px 10px;font-size:11px}
+    .character-info{padding:20px;flex:1}
+    .character-info h3{font-size:25px;margin:4px 0 6px}
+    .character-info .role{font-size:13px;color:var(--gold)}
+    .character-info .character-status{font-size:11px;color:var(--muted);margin:0 0 14px}
+    .character-info .character-intro{font-size:15px;line-height:1.65;margin-bottom:14px}
+    .character-details{display:grid;gap:0;margin:0}
+    .character-details>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:9px;padding:9px 0;border-top:1px solid rgba(255,255,255,.09);font-size:13px}
+    .character-details dt{color:var(--gold);font-weight:700}
+    .character-details dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+    @media(max-width:980px) and (min-width:641px){.char-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){.character-info{padding:16px}.character-profile .character-art{aspect-ratio:4/3}}
   </style>
+  <!-- Setting book sync: source-modified=2026-12-05T14:47:54.460Z; source-version=V0.2. Public-only subset. -->
 </head>
 <body>
   <header>
@@ -565,7 +583,7 @@
         <a href="#kingdoms">세 국가</a>
         <a href="#characters">등장인물</a>
         <a href="#story">이야기 구조</a>
-        <a href="#settingbook">설정화</a>
+        <a href="#settingbook">설정북</a>
       </nav>
     </div>
   </header>
@@ -740,110 +758,74 @@
     <section id="characters">
       <div class="wrap">
         <div class="section-title">
-          <h2>등장인물</h2>
-          <p>설정북 V0.2 기준 주요 인물입니다. 이름은 확정, 일부 세부 성격과 외형은 시안 단계입니다.</p>
+          <div><div class="reader-kicker">CHARACTER ARCHIVE</div><h2>등장인물 도감</h2></div>
+          <p>주요 인물 6명. 이미지와 프로필을 함께 살펴보고, 그림을 눌러 확대하세요. 성격·외형의 제안 설정은 확정 설정과 구분합니다.</p>
         </div>
-
         <div class="char-grid">
-          <article class="char-card">
-            <button type="button" class="concept-image art-zoom" data-art="assets/steven-james.jpg" data-caption="스티븐 제임스 · 초기 설정화" aria-label="스티븐 제임스 설정화 크게 보기"><img src="assets/steven-james.jpg" alt="스티븐 제임스 설정화" loading="lazy"></button>
-            <div class="char-top">
-              <div>
-                <h3>스티븐 제임스</h3>
-                <div class="role">주인공 비행사</div>
-              </div>
-              <div class="char-badge">SJ</div>
-            </div>
-            <p>리탄왕국의 비행사. 설계도를 목적지까지 전달해야 하는 핵심 임무를 맡고 있으며, 책임감과 판단력이 강점입니다.</p>
-            <div class="char-meta">
-              <div><strong>장점</strong> 책임감, 순간 판단력</div>
-              <div><strong>약점</strong> 도움을 쉽게 요청하지 못함</div>
-              <div><strong>갈등</strong> 명령과 자신의 양심 사이의 고민</div>
+          <article class="char-card character-profile" data-source-slide="world_book_slide_06">
+            <button type="button" class="concept-image art-zoom character-art" data-art="assets/steven-james.jpg" data-caption="스티븐 제임스 · 초기 설정화" aria-label="스티븐 제임스 설정화 크게 보기">
+              <img src="assets/steven-james.jpg" alt="스티븐 제임스 캐릭터 설정화" loading="lazy" decoding="async">
+              <span class="art-view-label" aria-hidden="true">설정화 확대 ⤢</span>
+            </button>
+            <div class="character-info"><div class="role">주인공 비행사 · 리탄왕국</div><h3>스티븐 제임스</h3>
+              <p class="character-status">이름·역할 확정 · 외형·성격 시안</p>
+              <p class="character-intro">용감하지만 모든 짐을 혼자 지려 한다.</p>
+              <dl class="character-details"><div><dt>목표</dt><dd>설계도를 목적지까지 전달</dd></div><div><dt>장점</dt><dd>책임감과 순간적인 판단력</dd></div><div><dt>약점</dt><dd>도움을 요청하기 어려워함</dd></div><div><dt>마음속 갈등</dt><dd>명령과 자신의 양심 사이에서 고민</dd></div></dl>
             </div>
           </article>
-
-          <article class="char-card">
-            <button type="button" class="concept-image art-zoom" data-art="assets/nakayumi-hiroshi.jpg" data-caption="나카유미 히로시 · 초기 설정화" aria-label="나카유미 히로시 설정화 크게 보기"><img src="assets/nakayumi-hiroshi.jpg" alt="나카유미 히로시 설정화" loading="lazy"></button>
-            <div class="char-top">
-              <div>
-                <h3>나카유미 히로시</h3>
-                <div class="role">비행기 정비사</div>
-              </div>
-              <div class="char-badge">NH</div>
-            </div>
-            <p>기계 이해력이 뛰어난 성장형 인물. 밝고 호기심이 많지만 위험과 실패를 두려워하는 면도 있습니다.</p>
-            <div class="char-meta">
-              <div><strong>장점</strong> 기계 이해력, 관찰력, 유머</div>
-              <div><strong>약점</strong> 실패를 두려워함</div>
-              <div><strong>갈등</strong> 안전과 동료 사이의 선택</div>
+          <article class="char-card character-profile" data-source-slide="world_book_slide_07">
+            <button type="button" class="concept-image art-zoom character-art" data-art="assets/nakayumi-hiroshi.jpg" data-caption="나카유미 히로시 · 초기 설정화" aria-label="나카유미 히로시 설정화 크게 보기">
+              <img src="assets/nakayumi-hiroshi.jpg" alt="나카유미 히로시 캐릭터 설정화" loading="lazy" decoding="async">
+              <span class="art-view-label" aria-hidden="true">설정화 확대 ⤢</span>
+            </button>
+            <div class="character-info"><div class="role">비행기 정비사 · 성장형 인물</div><h3>나카유미 히로시</h3>
+              <p class="character-status">이름·역할 확정 · 외형·성격 시안</p>
+              <p class="character-intro">밝고 호기심이 많지만 위험을 무서워한다.</p>
+              <dl class="character-details"><div><dt>목표</dt><dd>자신만의 비행기를 설계</dd></div><div><dt>장점</dt><dd>기계 이해력, 관찰력, 유머</dd></div><div><dt>약점</dt><dd>실패가 두려워 망설임</dd></div><div><dt>마음속 갈등</dt><dd>안전에 남을지 동료를 도울지 고민</dd></div></dl>
             </div>
           </article>
-
-          <article class="char-card">
-            <button type="button" class="concept-image art-zoom" data-art="assets/kwon-jeong.jpg" data-caption="권정 · 초기 설정화" aria-label="권정 설정화 크게 보기"><img src="assets/kwon-jeong.jpg" alt="권정 설정화" loading="lazy"></button>
-            <div class="char-top">
-              <div>
-                <h3>권정</h3>
-                <div class="role">라이벌 비행사</div>
-              </div>
-              <div class="char-badge">권</div>
-            </div>
-            <p>뛰어난 비행 실력을 지닌 핵심 인물. 경쟁심이 강하고 자존심이 높아 주인공과 강한 긴장 관계를 이룹니다.</p>
-            <div class="char-meta">
-              <div><strong>장점</strong> 숙련된 비행 능력, 집중력</div>
-              <div><strong>약점</strong> 타인을 인정하기 어려움</div>
-              <div><strong>갈등</strong> 승부욕과 동료애의 충돌</div>
+          <article class="char-card character-profile" data-source-slide="world_book_slide_08">
+            <button type="button" class="concept-image art-zoom character-art" data-art="assets/kwon-jeong.jpg" data-caption="권정 · 초기 설정화" aria-label="권정 설정화 크게 보기">
+              <img src="assets/kwon-jeong.jpg" alt="권정 캐릭터 설정화" loading="lazy" decoding="async">
+              <span class="art-view-label" aria-hidden="true">설정화 확대 ⤢</span>
+            </button>
+            <div class="character-info"><div class="role">라이벌 비행사 · 핵심 인물</div><h3>권정</h3>
+              <p class="character-status">이름·역할 확정 · 외형·성격 시안</p>
+              <p class="character-intro">뛰어난 실력만큼 자존심도 강하다.</p>
+              <dl class="character-details"><div><dt>목표</dt><dd>최고의 비행사가 되기</dd></div><div><dt>장점</dt><dd>숙련된 비행 능력과 집중력</dd></div><div><dt>약점</dt><dd>실패와 타인의 장점을 인정하기 어려움</dd></div><div><dt>마음속 갈등</dt><dd>경쟁에서 이기기 vs 동료를 지키기</dd></div></dl>
             </div>
           </article>
-
-          <article class="char-card">
-            <button type="button" class="concept-image art-zoom" data-art="assets/lu-ching.jpg" data-caption="루칭 · 초기 설정화" aria-label="루칭 설정화 크게 보기"><img src="assets/lu-ching.jpg" alt="루칭 설정화" loading="lazy"></button>
-            <div class="char-top">
-              <div>
-                <h3>루칭</h3>
-                <div class="role">적국의 지휘관</div>
-              </div>
-              <div class="char-badge">LU</div>
-            </div>
-            <p>엄격하고 냉정하지만 부하를 아끼는 입체적인 대립 인물. 단순한 악역이 아니라 신념이 있는 상대입니다.</p>
-            <div class="char-meta">
-              <div><strong>장점</strong> 통솔력, 전략적 판단</div>
-              <div><strong>약점</strong> 자신의 신념을 지나치게 확신함</div>
-              <div><strong>갈등</strong> 승리와 무고한 사람의 안전</div>
+          <article class="char-card character-profile" data-source-slide="world_book_slide_09">
+            <button type="button" class="concept-image art-zoom character-art" data-art="assets/lu-ching.jpg" data-caption="루칭 · 초기 설정화" aria-label="루칭 설정화 크게 보기">
+              <img src="assets/lu-ching.jpg" alt="루칭 캐릭터 설정화" loading="lazy" decoding="async">
+              <span class="art-view-label" aria-hidden="true">설정화 확대 ⤢</span>
+            </button>
+            <div class="character-info"><div class="role">적국 지휘관 · 입체적 대립 인물</div><h3>루칭</h3>
+              <p class="character-status">이름·역할 확정 · 외형·성격 시안</p>
+              <p class="character-intro">엄격하고 냉정하지만 부하를 아낀다.</p>
+              <dl class="character-details"><div><dt>목표</dt><dd>자신의 나라와 국민을 지키기</dd></div><div><dt>장점</dt><dd>통솔력과 전략적 판단</dd></div><div><dt>약점</dt><dd>자신의 신념이 항상 옳다고 생각함</dd></div><div><dt>마음속 갈등</dt><dd>전쟁의 승리 vs 무고한 사람의 안전</dd></div></dl>
             </div>
           </article>
-
-          <article class="char-card">
-            <button type="button" class="concept-image art-zoom" data-art="assets/park-seoljeon.jpg" data-caption="박설전 · 초기 설정화" aria-label="박설전 설정화 크게 보기"><img src="assets/park-seoljeon.jpg" alt="박설전 설정화" loading="lazy"></button>
-            <div class="char-top">
-              <div>
-                <h3>박설전</h3>
-                <div class="role">왕국의 과학자</div>
-              </div>
-              <div class="char-badge">PS</div>
-            </div>
-            <p>발명과 설계에 깊은 지식을 가진 과학자. 기술 발전을 꿈꾸지만 그 결과가 전쟁에 사용되는 현실과 마주합니다.</p>
-            <div class="char-meta">
-              <div><strong>장점</strong> 발명, 설계, 연구 능력</div>
-              <div><strong>약점</strong> 연구에 몰두해 주변을 놓침</div>
-              <div><strong>갈등</strong> 발전과 책임의 문제</div>
+          <article class="char-card character-profile" data-source-slide="world_book_slide_10">
+            <button type="button" class="concept-image art-zoom character-art" data-art="assets/park-seoljeon.jpg" data-caption="박설전 · 초기 설정화" aria-label="박설전 설정화 크게 보기">
+              <img src="assets/park-seoljeon.jpg" alt="박설전 캐릭터 설정화" loading="lazy" decoding="async">
+              <span class="art-view-label" aria-hidden="true">설정화 확대 ⤢</span>
+            </button>
+            <div class="character-info"><div class="role">왕국의 과학자 · 잠재적 핵심 인물</div><h3>박설전</h3>
+              <p class="character-status">이름·역할 확정 · 외형·성격 시안</p>
+              <p class="character-intro">발명을 사랑하지만 기술의 결과를 고민한다.</p>
+              <dl class="character-details"><div><dt>목표</dt><dd>과학기술로 문명을 발전시키기</dd></div><div><dt>장점</dt><dd>발명과 설계에 대한 깊은 지식</dd></div><div><dt>약점</dt><dd>연구에 몰두하여 주변을 놓침</dd></div><div><dt>마음속 갈등</dt><dd>발명품이 전쟁에 사용되는 문제</dd></div></dl>
             </div>
           </article>
-
-          <article class="char-card">
-            <button type="button" class="concept-image art-zoom" data-art="assets/rus.jpg" data-caption="루스 · 초기 설정화" aria-label="루스 설정화 크게 보기"><img src="assets/rus.jpg" alt="루스 설정화" loading="lazy"></button>
-            <div class="char-top">
-              <div>
-                <h3>루스</h3>
-                <div class="role">리탄왕국의 왕</div>
-              </div>
-              <div class="char-badge">R</div>
-            </div>
-            <p>프롤로그에 등장하는 리탄왕국의 왕. 스티븐 제임스가 속한 왕국의 군주로, 작품의 정치적 배경을 형성하는 인물입니다.</p>
-            <div class="char-meta">
-              <div><strong>확정</strong> 이름, 소속, 직위</div>
-              <div><strong>미정</strong> 성격, 과거, 신념</div>
-              <div><strong>가능성</strong> 이후 입체적으로 발전할 인물</div>
+          <article class="char-card character-profile" data-source-slide="world_book_king_rus_11">
+            <button type="button" class="concept-image art-zoom character-art" data-art="assets/rus.jpg" data-caption="루스 · 초기 설정화" aria-label="루스 설정화 크게 보기">
+              <img src="assets/rus.jpg" alt="루스 캐릭터 설정화" loading="lazy" decoding="async">
+              <span class="art-view-label" aria-hidden="true">설정화 확대 ⤢</span>
+            </button>
+            <div class="character-info"><div class="role">리탄왕국의 왕 · 프롤로그 등장인물</div><h3>루스</h3>
+              <p class="character-status">이름·역할 확정 · 외형 시안</p>
+              <p class="character-intro">스티븐 제임스가 속한 왕국의 군주</p>
+              <dl class="character-details"><div><dt>확정 설정</dt><dd>이름: 루스 / 소속: 리탄왕국 / 직위: 왕</dd></div><div><dt>원작에서의 위치</dt><dd>프롤로그에 등장하는 왕. 국가와 비밀 임무의 배경을 이루는 인물.</dd></div><div><dt>미정 설정</dt><dd>나이, 성격, 과거, 신념, 주인공과의 구체적인 관계.</dd></div></dl>
             </div>
           </article>
         </div>
@@ -898,8 +880,8 @@
     <section id="settingbook">
       <div class="wrap">
         <div class="section-title">
-          <h2>세계관·캐릭터 설정화</h2>
-          <p>팬사이트는 구글 슬라이드로 제작된 설정북 V0.2를 바탕으로 구성되었습니다.</p>
+          <h2>세계관·캐릭터 설정북</h2>
+          <p>설정북 V0.2의 공개용 이미지와 인물 정보를 제공합니다. <span class="small" id="book-sync-date">원본 확인: 2026.12.06 (한국시간)</span></p>
         </div>
 
         <div class="note-grid">
@@ -920,7 +902,7 @@
           <article class="note-card">
             <h3>업데이트 방식</h3>
             <p>
-              새 회차가 올라올 때마다 설정북과 팬사이트를 함께 갱신하면 작품 세계를 체계적으로 키울 수 있습니다.
+              설정북의 공개 가능한 변경 사항을 정기적으로 확인하고 반영합니다. 미공개 설정과 스포일러는 제외합니다.
             </p>
           </article>
         </div>
