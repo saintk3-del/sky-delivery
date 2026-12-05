@@ -592,6 +592,12 @@
     .community-empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
     @media(max-width:640px){.community-toolbar .btn{min-height:42px}.community-toolbar input{flex-basis:100%}.community-admin .btn{width:100%}.community-welcome{padding:15px}}
 
+  
+    .sheets-community-frame{display:block;width:100%;height:1100px;min-height:700px;border:1px solid var(--line);border-radius:14px;background:#101a2a}
+    .sheets-community-actions{margin-top:14px}
+    .legacy-community{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px}
+    .legacy-community>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:4px}
+    @media(max-width:640px){.sheets-community-frame{height:1400px;border-radius:10px}.sheets-community-actions .btn{width:100%}}
   </style>
   <!-- Setting book sync: source-modified=2026-12-05T14:47:54.460Z; source-version=V0.2. Public-only subset. -->
 </head>
@@ -951,6 +957,21 @@
           <div><div class="reader-kicker">FAN COMMUNITY</div><h2>팬 커뮤니티</h2></div>
           <p>함께 읽고, 이야기하고, 응원하는 공간.</p>
         </div>
+        <div class="section-card community-panel" id="sheets-community">
+          <div class="community-welcome">
+            <div class="reader-kicker">SKY DELIVERY · FAN LOUNGE</div>
+            <h3>하늘과 땅의 모험에 함께하세요!</h3>
+            <p>이제 홈페이지에서 닉네임으로 글과 댓글을 등록할 수 있습니다. 별도 회원가입이나 GitHub 로그인이 필요하지 않습니다. 일반 게시글과 댓글은 관리자 승인 후 공개됩니다.</p>
+          </div>
+          <iframe id="sheets-community-frame" class="sheets-community-frame" title="팬 커뮤니티 게시판 — 글쓰기 및 댓글" src="https://script.google.com/macros/s/AKfycbyYPhxsF9bLAaUcLuxvrl-yrvUBm-6YJ5s-JPn983YfOsMsfijgoNkMfVyYnf92tHzeSg/exec" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <div class="hero-actions sheets-community-actions">
+            <a class="btn btn-secondary" href="https://script.google.com/macros/s/AKfycbyYPhxsF9bLAaUcLuxvrl-yrvUBm-6YJ5s-JPn983YfOsMsfijgoNkMfVyYnf92tHzeSg/exec" target="_blank" rel="noopener noreferrer">게시판이 보이지 않으면 새 창으로 열기 ↗</a>
+            <button class="btn btn-secondary" type="button" id="sheets-community-reload">게시판 다시 불러오기</button>
+          </div>
+          <p class="community-notice">관리자는 비공개 관리 스프레드시트에서 게시글·댓글을 승인하거나 숨길 수 있습니다. 실명, 학교, 연락처 등의 개인정보는 남기지 마세요.</p>
+        </div>
+        <details class="legacy-community">
+          <summary>이전 게시판 (연결 점검용)</summary>
         <div class="section-card community-panel">
           <div class="community-welcome">
             <div class="reader-kicker">SKY DELIVERY · FAN LOUNGE</div>
@@ -986,6 +1007,7 @@
             <a class="btn btn-secondary" href="https://github.com/saintk3-del/sky-delivery/issues?q=is%3Aissue" target="_blank" rel="noopener noreferrer">관리자 게시글 관리 ↗</a>
           </div>
         </div>
+        </details>
       </div>
     </section>
   </main>
@@ -1103,5 +1125,11 @@
   })();
   </script>
 
+<script>
+  document.getElementById('sheets-community-reload').addEventListener('click',()=>{
+    const frame=document.getElementById('sheets-community-frame');
+    frame.src=frame.getAttribute('src');
+  });
+</script>
 </body>
 </html>
