@@ -1037,6 +1037,18 @@ section[id]{scroll-margin-top:110px}
     <div class="art-dialog-bar"><span id="art-viewer-caption"></span><button type="button" id="art-viewer-close">닫기 ×</button></div>
   </dialog>
   <script>
+    // Open an explicitly selected archive link even when it is inside a spoiler disclosure.
+    function revealArchiveTarget(hash) {
+      if (!hash || hash.length < 2) return;
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      for (let node = target.parentElement; node; node = node.parentElement) {
+        if (node.tagName === 'DETAILS') node.open = true;
+      }
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => revealArchiveTarget(link.getAttribute('href'))));
+    revealArchiveTarget(location.hash);
+    window.addEventListener('hashchange', () => revealArchiveTarget(location.hash));
     const viewer = document.getElementById('art-viewer');
     const viewerImage = document.getElementById('art-viewer-image');
     const viewerCaption = document.getElementById('art-viewer-caption');
